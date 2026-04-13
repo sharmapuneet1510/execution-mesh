@@ -1,4 +1,4 @@
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 from typing import Optional
 from datetime import datetime
 import uuid
@@ -41,6 +41,16 @@ class ProjectMemberUserOut(BaseModel):
     email: str
     full_name: Optional[str] = None
     role: Optional[str] = None  # role name string
+
+    @field_validator('role', mode='before')
+    @classmethod
+    def extract_role_name(cls, v):
+        if v is None:
+            return None
+        if isinstance(v, str):
+            return v
+        # Role ORM object — extract .name
+        return getattr(v, 'name', None)
 
     class Config:
         from_attributes = True
