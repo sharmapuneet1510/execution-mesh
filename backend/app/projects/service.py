@@ -5,8 +5,11 @@ from app.projects.schemas import ProjectCreate, ProjectUpdate
 import uuid
 
 
-def list_projects(db: Session, skip: int = 0, limit: int = 50):
-    return db.query(Project).offset(skip).limit(limit).all()
+def list_projects(db: Session, accessible_ids: set = None, skip: int = 0, limit: int = 50):
+    q = db.query(Project)
+    if accessible_ids is not None:
+        q = q.filter(Project.id.in_(accessible_ids))
+    return q.offset(skip).limit(limit).all()
 
 
 def get_project(db: Session, project_id: uuid.UUID):
