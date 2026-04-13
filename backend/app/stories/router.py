@@ -8,6 +8,7 @@ from app.stories.bulk_upload import bulk_validate
 from app.stories.schemas import BulkStatusUpdate, BulkImportRequest
 from app.users.model import User
 from app.core.enums import AuthorType
+from app.projects.membership import get_accessible_project_ids
 import uuid
 
 router = APIRouter()
@@ -25,7 +26,6 @@ def list_stories(
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user),
 ):
-    from app.projects.membership import get_accessible_project_ids
     accessible = get_accessible_project_ids(db, current_user)
     return service.list_stories(
         db, accessible_ids=accessible, project_id=project_id, epic_id=epic_id,
@@ -39,6 +39,9 @@ def create_story(
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user),
 ):
+    accessible = get_accessible_project_ids(db, current_user)
+    if data.project_id not in accessible:
+        raise HTTPException(status_code=403, detail="Access denied")
     return service.create_story(db, data, current_user.id)
 
 
@@ -99,7 +102,6 @@ def get_story(
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user),
 ):
-    from app.projects.membership import get_accessible_project_ids
     story = service.get_story(db, story_id)
     if not story:
         raise HTTPException(status_code=404, detail="Story not found")
@@ -116,7 +118,6 @@ def update_story(
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user),
 ):
-    from app.projects.membership import get_accessible_project_ids
     story = service.get_story(db, story_id)
     if not story:
         raise HTTPException(status_code=404, detail="Story not found")
@@ -134,6 +135,12 @@ def transition_status(
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user),
 ):
+    story = service.get_story(db, story_id)
+    if not story:
+        raise HTTPException(status_code=404, detail="Story not found")
+    accessible = get_accessible_project_ids(db, current_user)
+    if story.project_id not in accessible:
+        raise HTTPException(status_code=403, detail="Access denied")
     actor_type = (
         AuthorType.CLAUDE_AGENT
         if (current_user.role and current_user.role.name == "claude_agent")
@@ -150,7 +157,6 @@ def delete_story(
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user),
 ):
-    from app.projects.membership import get_accessible_project_ids
     story = service.get_story(db, story_id)
     if not story:
         raise HTTPException(status_code=404, detail="Story not found")
@@ -170,6 +176,12 @@ def upsert_technical_translation(
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user),
 ):
+    story = service.get_story(db, story_id)
+    if not story:
+        raise HTTPException(status_code=404, detail="Story not found")
+    accessible = get_accessible_project_ids(db, current_user)
+    if story.project_id not in accessible:
+        raise HTTPException(status_code=403, detail="Access denied")
     actor_type = (
         AuthorType.CLAUDE_AGENT
         if (current_user.role and current_user.role.name == "claude_agent")
