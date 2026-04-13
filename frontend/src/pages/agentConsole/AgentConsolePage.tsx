@@ -1,13 +1,22 @@
+import { useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { Bot, Heart, Zap, ClipboardList, CheckCircle, Clock } from 'lucide-react'
 import { agentApi } from '../../api/agent'
 import { activitiesApi } from '../../api/activities'
+import { projectsApi } from '../../api/projects'
 import Spinner from '../../components/ui/Spinner'
 import StatusBadge from '../../components/ui/StatusBadge'
 import Badge from '../../components/ui/Badge'
 import { formatDate, formatRelative } from '../../utils/dateFormat'
 
 export default function AgentConsolePage() {
+  const [selectedProjectId, setSelectedProjectId] = useState('')
+
+  const { data: projects = [] } = useQuery({
+    queryKey: ['projects'],
+    queryFn: () => projectsApi.list(),
+  })
+
   const { data: current, isLoading: loadingCurrent } = useQuery({
     queryKey: ['agent', 'current'],
     queryFn: () => agentApi.getCurrent(),
@@ -15,9 +24,10 @@ export default function AgentConsolePage() {
   })
 
   const { data: next } = useQuery({
-    queryKey: ['agent', 'next'],
-    queryFn: () => agentApi.getNext(''),
-    refetchInterval: 30_000,
+    queryKey: ['agent', 'next', selectedProjectId],
+    queryFn: () => agentApi.getNext(selectedProjectId),
+    enabled: Boolean(selectedProjectId),
+    refetchInterval: selectedProjectId ? 30_000 : false,
   })
 
   const { data: recentActivities = [] } = useQuery({
@@ -30,6 +40,26 @@ export default function AgentConsolePage() {
       <div className="mb-6">
         <h1 className="text-2xl font-bold text-gray-900">Agent Console</h1>
         <p className="text-sm text-gray-500 mt-1">Monitor Claude Code execution activity and work queue</p>
+      </div>
+
+      {/* Project Selector */}
+      <div className="mb-6 flex items-center gap-3">
+        <label className="text-sm font-medium text-gray-700 whitespace-nowrap">Working Project:</label>
+        <select
+          value={selectedProjectId}
+          onChange={e => setSelectedProjectId(e.target.value)}
+          className="border border-gray-200 rounded-lg px-3 py-2 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500 min-w-[200px]"
+        >
+          <option value="">Select a project…</option>
+          {(projects as any[]).map((p: any) => (
+            <option key={p.id} value={p.id}>{p.name}</option>
+          ))}
+        </select>
+        {!selectedProjectId && (
+          <span className="text-xs text-amber-600 bg-amber-50 border border-amber-200 rounded px-2 py-1">
+            Select a project to see available work items
+          </span>
+        )}
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
@@ -87,7 +117,9 @@ export default function AgentConsolePage() {
             <div className="p-1.5 bg-emerald-100 rounded-lg"><ClipboardList className="h-4 w-4 text-emerald-600" /></div>
             <h2 className="font-semibold text-gray-900">Next Available</h2>
           </div>
-          {!next ? (
+          {!selectedProjectId ? (
+            <p className="text-sm text-gray-400 text-center py-4">Select a project above to see next available work</p>
+          ) : !next ? (
             <p className="text-sm text-gray-400 text-center py-4">No items ready for execution</p>
           ) : (
             <div>
@@ -95,8 +127,8 @@ export default function AgentConsolePage() {
                 <Badge variant="default">{next.type}</Badge>
                 <StatusBadge status="ready_for_execution" />
               </div>
-              <p className="font-medium text-gray-900">{next.item?.business_title || next.item?.title}</p>
-              {next.item?.priority && <Badge variant="default" size="sm" className="mt-2">{next.item.priority}</Badge>}
+              <p className="font-medium text-gray-900">{next.item?.business_title || next.item?.title || next.title}</p>
+              {next.priority && <Badge variant="default" className="mt-2">{next.priority}</Badge>}
             </div>
           )}
         </div>
