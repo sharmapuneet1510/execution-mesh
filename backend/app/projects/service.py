@@ -63,26 +63,13 @@ def delete_project(db: Session, project_id: uuid.UUID):
 
 def list_members(db: Session, project_id: uuid.UUID):
     from app.projects.membership import ProjectMember
-    members = (
+    from sqlalchemy.orm import joinedload
+    return (
         db.query(ProjectMember)
+        .options(joinedload(ProjectMember.user))
         .filter(ProjectMember.project_id == project_id)
         .all()
     )
-    result = []
-    for m in members:
-        user = m.user
-        result.append({
-            "project_id": m.project_id,
-            "user_id": m.user_id,
-            "added_at": m.added_at,
-            "user": {
-                "id": user.id,
-                "email": user.email,
-                "full_name": user.full_name,
-                "role": user.role.name if user.role else None,
-            },
-        })
-    return result
 
 
 def add_member(db: Session, project_id: uuid.UUID, user_id: uuid.UUID, added_by: uuid.UUID):
@@ -112,17 +99,9 @@ def add_member(db: Session, project_id: uuid.UUID, user_id: uuid.UUID, added_by:
     db.add(member)
     db.commit()
     db.refresh(member)
-    return {
-        "project_id": member.project_id,
-        "user_id": member.user_id,
-        "added_at": member.added_at,
-        "user": {
-            "id": user.id,
-            "email": user.email,
-            "full_name": user.full_name,
-            "role": user.role.name if user.role else None,
-        },
-    }
+    # Ensure user relationship is loaded before session closes
+    _ = member.user
+    return member
 
 
 def remove_member(db: Session, project_id: uuid.UUID, user_id: uuid.UUID):

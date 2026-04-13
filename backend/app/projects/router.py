@@ -5,7 +5,7 @@ from typing import List
 from app.database import get_db
 from app.dependencies import get_current_user, require_roles
 from app.projects import service, schemas
-from app.projects.membership import get_accessible_project_ids
+from app.projects.membership import get_accessible_project_ids, require_project_member
 from app.users.model import User
 from app.core.permissions import ADMIN_ROLES
 import uuid
@@ -37,11 +37,8 @@ def create_project(
 def get_project(
     project_id: uuid.UUID,
     db: Session = Depends(get_db),
-    current_user: User = Depends(get_current_user),
+    current_user: User = Depends(require_project_member()),
 ):
-    accessible = get_accessible_project_ids(db, current_user)
-    if project_id not in accessible:
-        raise HTTPException(status_code=403, detail="Access denied")
     project = service.get_project(db, project_id)
     if not project:
         raise HTTPException(status_code=404, detail="Project not found")
@@ -53,11 +50,8 @@ def update_project(
     project_id: uuid.UUID,
     data: schemas.ProjectUpdate,
     db: Session = Depends(get_db),
-    current_user: User = Depends(get_current_user),
+    current_user: User = Depends(require_project_member()),
 ):
-    accessible = get_accessible_project_ids(db, current_user)
-    if project_id not in accessible:
-        raise HTTPException(status_code=403, detail="Access denied")
     return service.update_project(db, project_id, data, current_user.id)
 
 
@@ -76,11 +70,8 @@ def delete_project(
 def list_members(
     project_id: uuid.UUID,
     db: Session = Depends(get_db),
-    current_user: User = Depends(get_current_user),
+    current_user: User = Depends(require_project_member()),
 ):
-    accessible = get_accessible_project_ids(db, current_user)
-    if project_id not in accessible:
-        raise HTTPException(status_code=403, detail="Access denied")
     return service.list_members(db, project_id)
 
 
