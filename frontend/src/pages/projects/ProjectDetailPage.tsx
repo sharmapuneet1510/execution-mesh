@@ -12,6 +12,7 @@ import Badge from '../../components/ui/Badge'
 import StatusBadge from '../../components/ui/StatusBadge'
 import Tabs from '../../components/ui/Tabs'
 import ProjectMembersTab from './ProjectMembersTab'
+import ProjectIntegrationTab from './ProjectIntegrationTab'
 import { useAuth } from '../../auth/AuthContext'
 import { formatDate } from '../../utils/dateFormat'
 
@@ -23,7 +24,10 @@ export default function ProjectDetailPage() {
 
   const tabs = [
     { id: 'overview', label: 'Overview' },
-    ...(isRole('admin') ? [{ id: 'members', label: 'Members', icon: <Users className="h-3.5 w-3.5" /> }] : []),
+    ...(isRole('admin') ? [
+      { id: 'members', label: 'Members', icon: <Users className="h-3.5 w-3.5" /> },
+      { id: 'integration', label: 'Integration', icon: <Zap className="h-3.5 w-3.5" /> },
+    ] : []),
   ]
 
   const { data: project, isLoading } = useQuery({
@@ -142,6 +146,11 @@ export default function ProjectDetailPage() {
       {/* Members tab content (admin only) */}
       {activeTab === 'members' && isRole('admin') && (
         <ProjectMembersTab projectId={projectId!} />
+      )}
+
+      {/* Integration tab content (admin only) */}
+      {activeTab === 'integration' && isRole('admin') && (
+        <ProjectIntegrationTab projectId={projectId!} projectName={project.name} />
       )}
     </div>
   )
