@@ -9,7 +9,7 @@ from app.stories.schemas import (
     BulkUploadResponse,
 )
 from app.stories.status_machine import assert_story_transition
-from app.core.enums import StoryStatus, WorkItemType, AuthorType
+from app.core.enums import ItemStatus as StoryStatus, WorkItemType, AuthorType
 from app.activities.service import log_activity
 from typing import Optional, List
 import uuid
@@ -112,6 +112,12 @@ def create_story(db: Session, data: StoryCreate, created_by: uuid.UUID):
         to_value=story.status,
     )
     db.commit()
+
+    # Enqueue for AI enhancement
+    from app.ai.enhancement.service import enqueue_for_enhancement
+    enqueue_for_enhancement(db, "story", story.id, story.business_title, story.project_id)
+    db.commit()
+
     return story
 
 
@@ -151,7 +157,12 @@ def transition_story_status(
     new_status: str,
     actor_id: uuid.UUID,
     actor_type: AuthorType = AuthorType.HUMAN,
+    cascade: bool = False,
 ):
+    from app.tasks.model import Task
+    from app.tasks.status_machine import assert_task_transition
+    from app.core.enums import ItemStatus as TaskStatus
+
     story = db.query(Story).filter(Story.id == story_id).first()
     if not story:
         raise HTTPException(status_code=404, detail="Story not found")
@@ -180,7 +191,35 @@ def transition_story_status(
         to_value=new_status_enum.value,
     )
     db.commit()
-    return story
+
+    tasks_updated = 0
+    if cascade:
+        tasks = db.query(Task).filter(Task.story_id == story_id).all()
+        for task in tasks:
+            try:
+                task_old = TaskStatus(task.status)
+                task_new = TaskStatus(new_status)
+                assert_task_transition(task_old, task_new)
+                task.status = task_new.value
+                task.updated_by = actor_id
+                db.add(task)
+                log_activity(
+                    db=db,
+                    work_item_id=task.id,
+                    work_item_type=WorkItemType.TASK,
+                    actor_id=actor_id,
+                    actor_type=actor_type,
+                    action="status_changed",
+                    from_value=task_old.value,
+                    to_value=task_new.value,
+                    metadata={"cascade_from_story": str(story_id)},
+                )
+                tasks_updated += 1
+            except Exception:
+                continue
+        db.commit()
+
+    return {"story": story, "tasks_updated": tasks_updated}
 
 
 def delete_story(db: Session, story_id: uuid.UUID):

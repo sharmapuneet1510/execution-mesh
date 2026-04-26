@@ -22,7 +22,7 @@ def list_stories(
     epic_id: Optional[uuid.UUID] = Query(None),
     status: Optional[str] = Query(None),
     skip: int = Query(0, ge=0),
-    limit: int = Query(50, ge=1, le=200),
+    limit: int = Query(50, ge=1, le=500),
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user),
 ):
@@ -127,8 +127,8 @@ def update_story(
     return service.update_story(db, story_id, data, current_user.id)
 
 
-@router.patch("/{story_id}/status", response_model=schemas.StoryOut)
-@router.post("/{story_id}/status", response_model=schemas.StoryOut)
+@router.patch("/{story_id}/status")
+@router.post("/{story_id}/status")
 def transition_status(
     story_id: uuid.UUID,
     data: schemas.StoryStatusUpdate,
@@ -147,7 +147,7 @@ def transition_status(
         else AuthorType.HUMAN
     )
     return service.transition_story_status(
-        db, story_id, data.status, current_user.id, actor_type
+        db, story_id, data.status, current_user.id, actor_type, data.cascade
     )
 
 

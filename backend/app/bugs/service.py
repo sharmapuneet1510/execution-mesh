@@ -4,7 +4,7 @@ from app.bugs.model import Bug
 from app.bugs.schemas import BugCreate, BugUpdate
 from app.bugs.status_machine import assert_bug_transition
 from app.bugs.reopen_logic import maybe_reopen_parent_story
-from app.core.enums import BugStatus, WorkItemType, AuthorType
+from app.core.enums import ItemStatus as BugStatus, WorkItemType, AuthorType
 from app.activities.service import log_activity
 from typing import Optional
 import uuid

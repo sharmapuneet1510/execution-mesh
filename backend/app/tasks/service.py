@@ -3,7 +3,7 @@ from fastapi import HTTPException
 from app.tasks.model import Task
 from app.tasks.schemas import TaskCreate, TaskUpdate
 from app.tasks.status_machine import assert_task_transition
-from app.core.enums import TaskStatus, WorkItemType, AuthorType
+from app.core.enums import ItemStatus as TaskStatus, WorkItemType, AuthorType
 from app.activities.service import log_activity
 from typing import Optional
 import uuid
@@ -83,6 +83,12 @@ def create_task(db: Session, data: TaskCreate, created_by: uuid.UUID):
         to_value=task.status,
     )
     db.commit()
+
+    # Enqueue for AI enhancement
+    from app.ai.enhancement.service import enqueue_for_enhancement
+    enqueue_for_enhancement(db, "task", task.id, task.title, task.project_id)
+    db.commit()
+
     return task
 
 

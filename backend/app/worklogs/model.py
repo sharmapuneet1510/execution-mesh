@@ -1,0 +1,25 @@
+import uuid
+from datetime import datetime, timezone
+from sqlalchemy import Column, String, Text, DateTime, ForeignKey
+from sqlalchemy.orm import relationship
+from sqlalchemy.dialects.postgresql import UUID
+from app.database import Base
+
+
+class WorkLog(Base):
+    __tablename__ = "worklogs"
+
+    id = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    work_item_id = Column(UUID(as_uuid=True), nullable=False, index=True)
+    work_item_type = Column(String(20), nullable=False)   # epic / story / task / bug
+    agent_id = Column(UUID(as_uuid=True), ForeignKey("users.id"), nullable=False)
+    description = Column(Text, nullable=False)            # plain-language: what was done
+    started_at = Column(DateTime(timezone=True), nullable=False)
+    ended_at = Column(DateTime(timezone=True), nullable=True)
+    created_at = Column(
+        DateTime(timezone=True),
+        default=lambda: datetime.now(timezone.utc),
+        index=True,
+    )
+
+    agent = relationship("User")

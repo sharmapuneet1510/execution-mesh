@@ -1,0 +1,249 @@
+- generic [ref=e23]:
+  - complementary [ref=e25]:
+    - generic [ref=e27]:
+      - img [ref=e29]
+      - generic [ref=e31]:
+        - text: ExecPlane
+        - paragraph [ref=e32]: AI Delivery Tracker
+    - navigation [ref=e33]:
+      - link "Dashboard" [ref=e34] [cursor=pointer]:
+        - /url: /dashboard
+        - img [ref=e35]
+        - generic [ref=e40]: Dashboard
+      - link "Projects" [ref=e41] [cursor=pointer]:
+        - /url: /projects
+        - img [ref=e42]
+        - generic [ref=e44]: Projects
+      - button "Boards" [ref=e46] [cursor=pointer]:
+        - img [ref=e47]
+        - generic [ref=e49]: Boards
+        - img [ref=e50]
+      - link "Stories" [ref=e52] [cursor=pointer]:
+        - /url: /stories
+        - img [ref=e53]
+        - generic [ref=e56]: Stories
+      - link "Bugs" [ref=e57] [cursor=pointer]:
+        - /url: /bugs
+        - img [ref=e58]
+        - generic [ref=e67]: Bugs
+      - link "Review Console" [ref=e68] [cursor=pointer]:
+        - /url: /review
+        - img [ref=e69]
+        - generic [ref=e73]: Review Console
+      - link "Agent Console" [ref=e74] [cursor=pointer]:
+        - /url: /agent
+        - img [ref=e75]
+        - generic [ref=e78]: Agent Console
+      - link "Bulk Upload" [ref=e79] [cursor=pointer]:
+        - /url: /bulk-upload
+        - img [ref=e80]
+        - generic [ref=e83]: Bulk Upload
+      - link "AI Intake" [ref=e84] [cursor=pointer]:
+        - /url: /intake
+        - img [ref=e85]
+        - generic [ref=e95]: AI Intake
+      - link "Audit Log" [ref=e96] [cursor=pointer]:
+        - /url: /audit
+        - img [ref=e97]
+        - generic [ref=e100]: Audit Log
+      - button "Admin" [ref=e102] [cursor=pointer]:
+        - img [ref=e103]
+        - generic [ref=e108]: Admin
+        - img [ref=e109]
+    - generic [ref=e112]:
+      - generic [ref=e113]: S
+      - generic [ref=e114]:
+        - paragraph [ref=e115]: System Admin
+        - paragraph [ref=e116]: admin
+  - generic [ref=e117]:
+    - banner [ref=e118]:
+      - generic [ref=e119]:
+        - button [ref=e120] [cursor=pointer]:
+          - img [ref=e121]
+        - button "S System Admin admin" [ref=e125] [cursor=pointer]:
+          - generic [ref=e126]: S
+          - generic [ref=e127]:
+            - paragraph [ref=e128]: System Admin
+            - paragraph [ref=e129]: admin
+          - img [ref=e130]
+    - main [ref=e132]:
+      - generic [ref=e133]:
+        - generic [ref=e134]:
+          - generic [ref=e135]:
+            - heading "Dashboard" [level=1] [ref=e136]
+            - paragraph [ref=e137]: All projects — global overview
+          - combobox [ref=e138]:
+            - option "All Projects" [selected]
+            - option "Brand Copilot"
+            - option "ExecPlane"
+            - option "CommandDesk"
+        - generic [ref=e139]:
+          - generic [ref=e140]:
+            - generic [ref=e141]:
+              - paragraph [ref=e142]: Epics
+              - paragraph [ref=e143]: "12"
+            - img [ref=e145]
+          - generic [ref=e147] [cursor=pointer]:
+            - generic [ref=e148]:
+              - paragraph [ref=e149]: Stories
+              - paragraph [ref=e150]: "52"
+            - img [ref=e152]
+          - generic [ref=e155]:
+            - generic [ref=e156]:
+              - paragraph [ref=e157]: Tasks
+              - paragraph [ref=e158]: "1"
+            - img [ref=e160]
+          - generic [ref=e162] [cursor=pointer]:
+            - generic [ref=e163]:
+              - paragraph [ref=e164]: Bugs
+              - paragraph [ref=e165]: "9"
+            - img [ref=e167]
+          - generic [ref=e176]:
+            - generic [ref=e177]:
+              - paragraph [ref=e178]: Members
+              - paragraph [ref=e179]: "6"
+            - img [ref=e181]
+          - generic [ref=e186] [cursor=pointer]:
+            - generic [ref=e187]:
+              - paragraph [ref=e188]: Agents
+              - paragraph [ref=e189]: "5"
+            - img [ref=e191]
+        - generic [ref=e194]:
+          - generic [ref=e195]:
+            - paragraph [ref=e196]: 36.54%
+            - paragraph [ref=e197]: Completion Rate
+          - generic [ref=e198]:
+            - paragraph [ref=e199]: "19"
+            - paragraph [ref=e200]: Done Stories
+          - generic [ref=e201]:
+            - paragraph [ref=e202]: "4"
+            - paragraph [ref=e203]: Open Bugs
+          - generic [ref=e204]:
+            - paragraph [ref=e205]: "0"
+            - paragraph [ref=e206]: Critical Bugs
+        - generic [ref=e207]:
+          - generic [ref=e208]:
+            - generic [ref=e209]:
+              - heading "Stories by Status" [level=3] [ref=e210]
+              - generic [ref=e211]:
+                - 'generic "Ready For Execution: 2" [ref=e212]'
+                - 'generic "Created: 30" [ref=e213]'
+                - 'generic "Approved: 1" [ref=e214]'
+                - 'generic "Completed: 19" [ref=e215]'
+              - generic [ref=e216]:
+                - generic [ref=e217]:
+                  - generic [ref=e219]: Ready For Execution
+                  - generic [ref=e220]: "2"
+                - generic [ref=e221]:
+                  - generic [ref=e223]: Created
+                  - generic [ref=e224]: "30"
+                - generic [ref=e225]:
+                  - generic [ref=e227]: Approved
+                  - generic [ref=e228]: "1"
+                - generic [ref=e229]:
+                  - generic [ref=e231]: Completed
+                  - generic [ref=e232]: "19"
+            - generic [ref=e233]:
+              - heading "Quick Actions" [level=3] [ref=e234]
+              - generic [ref=e235]:
+                - button "Intake Board Review & approve stories" [ref=e236] [cursor=pointer]:
+                  - generic [ref=e237]:
+                    - paragraph [ref=e238]: Intake Board
+                    - paragraph [ref=e239]: Review & approve stories
+                  - img [ref=e240]
+                - button "Execution Board Track active work" [ref=e242] [cursor=pointer]:
+                  - generic [ref=e243]:
+                    - paragraph [ref=e244]: Execution Board
+                    - paragraph [ref=e245]: Track active work
+                  - img [ref=e246]
+                - button "Review Console Bulk review stories" [ref=e248] [cursor=pointer]:
+                  - generic [ref=e249]:
+                    - paragraph [ref=e250]: Review Console
+                    - paragraph [ref=e251]: Bulk review stories
+                  - img [ref=e252]
+                - button "AI Intake Analyse requirements" [ref=e254] [cursor=pointer]:
+                  - generic [ref=e255]:
+                    - paragraph [ref=e256]: AI Intake
+                    - paragraph [ref=e257]: Analyse requirements
+                  - img [ref=e258]
+          - generic [ref=e260]:
+            - generic [ref=e261]:
+              - heading "Recent Activity" [level=3] [ref=e262]
+              - button "View all →" [ref=e263] [cursor=pointer]
+            - generic [ref=e264]:
+              - generic [ref=e267]:
+                - paragraph [ref=e268]: System Admin created story
+                - paragraph [ref=e269]: created
+                - paragraph [ref=e270]: 2 minutes ago
+              - generic [ref=e273]:
+                - paragraph [ref=e274]: System Admin created epic epic
+                - paragraph [ref=e275]: 2 minutes ago
+              - generic [ref=e278]:
+                - paragraph [ref=e279]: System Admin created task
+                - paragraph [ref=e280]: created
+                - paragraph [ref=e281]: about 2 hours ago
+              - generic [ref=e284]:
+                - paragraph [ref=e285]: System Admin created story
+                - paragraph [ref=e286]: created
+                - paragraph [ref=e287]: about 2 hours ago
+              - generic [ref=e290]:
+                - paragraph [ref=e291]: System Admin created epic epic
+                - paragraph [ref=e292]: about 2 hours ago
+              - generic [ref=e295]:
+                - paragraph [ref=e296]: Claude Code Agent created story
+                - paragraph [ref=e297]: draft
+                - paragraph [ref=e298]: 5 days ago
+              - generic [ref=e301]:
+                - paragraph [ref=e302]: Claude Code Agent created story
+                - paragraph [ref=e303]: draft
+                - paragraph [ref=e304]: 5 days ago
+              - generic [ref=e307]:
+                - paragraph [ref=e308]: Claude Code Agent created story
+                - paragraph [ref=e309]: draft
+                - paragraph [ref=e310]: 5 days ago
+              - generic [ref=e313]:
+                - paragraph [ref=e314]: Claude Code Agent created story
+                - paragraph [ref=e315]: draft
+                - paragraph [ref=e316]: 5 days ago
+              - generic [ref=e319]:
+                - paragraph [ref=e320]: Claude Code Agent created story
+                - paragraph [ref=e321]: draft
+                - paragraph [ref=e322]: 5 days ago
+              - generic [ref=e325]:
+                - paragraph [ref=e326]: Claude Code Agent created epic epic
+                - paragraph [ref=e327]: 5 days ago
+              - generic [ref=e330]:
+                - paragraph [ref=e331]: Claude Code Agent created story
+                - paragraph [ref=e332]: draft
+                - paragraph [ref=e333]: 5 days ago
+              - generic [ref=e336]:
+                - paragraph [ref=e337]: Claude Code Agent created story
+                - paragraph [ref=e338]: draft
+                - paragraph [ref=e339]: 5 days ago
+              - generic [ref=e342]:
+                - paragraph [ref=e343]: Claude Code Agent created story
+                - paragraph [ref=e344]: draft
+                - paragraph [ref=e345]: 5 days ago
+              - generic [ref=e348]:
+                - paragraph [ref=e349]: Claude Code Agent created story
+                - paragraph [ref=e350]: draft
+                - paragraph [ref=e351]: 5 days ago
+              - generic [ref=e354]:
+                - paragraph [ref=e355]: Claude Code Agent created story
+                - paragraph [ref=e356]: draft
+                - paragraph [ref=e357]: 5 days ago
+              - generic [ref=e360]:
+                - paragraph [ref=e361]: Claude Code Agent created story
+                - paragraph [ref=e362]: draft
+                - paragraph [ref=e363]: 5 days ago
+              - generic [ref=e366]:
+                - paragraph [ref=e367]: Claude Code Agent created story
+                - paragraph [ref=e368]: draft
+                - paragraph [ref=e369]: 5 days ago
+              - generic [ref=e372]:
+                - paragraph [ref=e373]: Claude Code Agent created epic epic
+                - paragraph [ref=e374]: 5 days ago
+              - generic [ref=e377]:
+                - paragraph [ref=e378]: Claude Code Agent created story
+                - paragraph [ref=e379]: draft
+                - paragraph [ref=e380]: 5 days ago

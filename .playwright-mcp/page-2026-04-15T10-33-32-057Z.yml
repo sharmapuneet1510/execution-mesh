@@ -1,0 +1,126 @@
+- generic [ref=e23]:
+  - complementary [ref=e25]:
+    - generic [ref=e27]:
+      - img [ref=e29]
+      - generic [ref=e31]:
+        - text: ExecPlane
+        - paragraph [ref=e32]: AI Delivery Tracker
+    - navigation [ref=e33]:
+      - link "Dashboard" [ref=e34] [cursor=pointer]:
+        - /url: /dashboard
+        - img [ref=e35]
+        - generic [ref=e40]: Dashboard
+      - link "Projects" [ref=e41] [cursor=pointer]:
+        - /url: /projects
+        - img [ref=e42]
+        - generic [ref=e44]: Projects
+      - button "Boards" [ref=e46] [cursor=pointer]:
+        - img [ref=e47]
+        - generic [ref=e49]: Boards
+        - img [ref=e50]
+      - link "Stories" [ref=e52] [cursor=pointer]:
+        - /url: /stories
+        - img [ref=e53]
+        - generic [ref=e56]: Stories
+      - link "Bugs" [ref=e57] [cursor=pointer]:
+        - /url: /bugs
+        - img [ref=e58]
+        - generic [ref=e67]: Bugs
+      - link "Review Console" [ref=e68] [cursor=pointer]:
+        - /url: /review
+        - img [ref=e69]
+        - generic [ref=e73]: Review Console
+      - link "Agent Console" [ref=e74] [cursor=pointer]:
+        - /url: /agent
+        - img [ref=e75]
+        - generic [ref=e78]: Agent Console
+      - link "Bulk Upload" [ref=e79] [cursor=pointer]:
+        - /url: /bulk-upload
+        - img [ref=e80]
+        - generic [ref=e83]: Bulk Upload
+      - link "AI Intake" [ref=e84] [cursor=pointer]:
+        - /url: /intake
+        - img [ref=e85]
+        - generic [ref=e95]: AI Intake
+    - generic [ref=e97]:
+      - generic [ref=e98]: S
+      - generic [ref=e99]:
+        - paragraph [ref=e100]: System Admin
+        - paragraph [ref=e101]: No role
+  - generic [ref=e102]:
+    - banner [ref=e103]:
+      - generic [ref=e104]:
+        - button [ref=e105] [cursor=pointer]:
+          - img [ref=e106]
+        - button "S System Admin" [ref=e110] [cursor=pointer]:
+          - generic [ref=e111]: S
+          - generic [ref=e112]:
+            - paragraph [ref=e113]: System Admin
+            - paragraph
+          - img [ref=e114]
+    - main [ref=e116]:
+      - generic [ref=e117]:
+        - generic [ref=e118]:
+          - heading "Dashboard" [level=1] [ref=e119]
+          - paragraph [ref=e120]: Overview of your delivery pipeline
+        - generic [ref=e121]:
+          - generic [ref=e122] [cursor=pointer]:
+            - generic [ref=e123]:
+              - paragraph [ref=e124]: Total Stories
+              - paragraph [ref=e125]: "0"
+            - img [ref=e127]
+          - generic [ref=e130] [cursor=pointer]:
+            - generic [ref=e131]:
+              - paragraph [ref=e132]: Ready for Execution
+              - paragraph [ref=e133]: "0"
+            - img [ref=e135]
+          - generic [ref=e137] [cursor=pointer]:
+            - generic [ref=e138]:
+              - paragraph [ref=e139]: In Progress
+              - paragraph [ref=e140]: "0"
+            - img [ref=e142]
+          - generic [ref=e144] [cursor=pointer]:
+            - generic [ref=e145]:
+              - paragraph [ref=e146]: New Bugs
+              - paragraph [ref=e147]: "0"
+            - img [ref=e149]
+          - generic [ref=e158]:
+            - generic [ref=e159]:
+              - paragraph [ref=e160]: Blocked
+              - paragraph [ref=e161]: "0"
+            - img [ref=e163]
+          - generic [ref=e165]:
+            - generic [ref=e166]:
+              - paragraph [ref=e167]: Done This Week
+              - paragraph [ref=e168]: "0"
+              - paragraph [ref=e169]:
+                - img [ref=e170]
+                - text: This week
+            - img [ref=e174]
+        - generic [ref=e177]:
+          - generic [ref=e179]:
+            - heading "Quick Actions" [level=3] [ref=e180]
+            - generic [ref=e181]:
+              - button "Intake Board Review & approve stories" [ref=e182] [cursor=pointer]:
+                - generic [ref=e183]:
+                  - paragraph [ref=e184]: Intake Board
+                  - paragraph [ref=e185]: Review & approve stories
+                - img [ref=e186]
+              - button "Execution Board Track active work" [ref=e188] [cursor=pointer]:
+                - generic [ref=e189]:
+                  - paragraph [ref=e190]: Execution Board
+                  - paragraph [ref=e191]: Track active work
+                - img [ref=e192]
+              - button "Review Console Bulk review stories" [ref=e194] [cursor=pointer]:
+                - generic [ref=e195]:
+                  - paragraph [ref=e196]: Review Console
+                  - paragraph [ref=e197]: Bulk review stories
+                - img [ref=e198]
+              - button "Bulk Upload Import stories via CSV" [ref=e200] [cursor=pointer]:
+                - generic [ref=e201]:
+                  - paragraph [ref=e202]: Bulk Upload
+                  - paragraph [ref=e203]: Import stories via CSV
+                - img [ref=e204]
+          - generic [ref=e206]:
+            - heading "Recent Activity" [level=3] [ref=e207]
+            - paragraph [ref=e208]: No recent activity

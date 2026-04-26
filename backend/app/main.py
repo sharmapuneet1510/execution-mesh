@@ -1,3 +1,5 @@
+import asyncio
+from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from app.config import settings
@@ -16,6 +18,8 @@ import app.comments.model  # noqa
 import app.activities.model  # noqa
 import app.attachments.model  # noqa
 import app.agent.model  # noqa
+import app.worklogs.model  # noqa
+import app.ai.enhancement.model  # noqa  # register AIEnhancementQueue with Base
 
 from app.auth.router import router as auth_router
 from app.users.router import router as users_router
@@ -32,6 +36,22 @@ from app.agent.router import router as agent_router
 from app.ai.router import router as ai_router
 from app.dashboard.router import router as dashboard_router
 from app.board.router import router as board_router
+from app.worklogs.router import router as worklogs_router
+from app.client.router import router as client_router
+from app.ai.enhancement.router import router as enhancement_router
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    from app.ai.enhancement.worker import start_workers
+    worker_task = asyncio.create_task(start_workers())
+    yield
+    worker_task.cancel()
+    try:
+        await worker_task
+    except asyncio.CancelledError:
+        pass
+
 
 app = FastAPI(
     title="ExecPlane API",
@@ -40,6 +60,7 @@ app = FastAPI(
     docs_url="/docs",
     redoc_url="/redoc",
     openapi_url="/openapi.json",
+    lifespan=lifespan,
 )
 
 app.add_middleware(
@@ -67,6 +88,9 @@ app.include_router(agent_router, prefix=f"{PREFIX}/agent", tags=["agent"])
 app.include_router(ai_router, prefix=f"{PREFIX}/ai", tags=["ai"])
 app.include_router(dashboard_router, prefix=f"{PREFIX}/dashboard", tags=["dashboard"])
 app.include_router(board_router, prefix=f"{PREFIX}/board", tags=["board"])
+app.include_router(worklogs_router, prefix=PREFIX, tags=["worklogs"])
+app.include_router(client_router, prefix=f"{PREFIX}/client", tags=["client"])
+app.include_router(enhancement_router, prefix=f"{PREFIX}/ai/enhancement", tags=["enhancement"])
 
 
 @app.get("/health", tags=["health"])

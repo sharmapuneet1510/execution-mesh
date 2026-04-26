@@ -1,0 +1,54 @@
+version: "3.9"
+
+services:
+  app-backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: execplane-backend
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: ${DATABASE_URL:-postgresql://postgres:postgres@infra-postgres:5432/execplane}
+      SECRET_KEY: ${SECRET_KEY:-change-me-in-production-super-secret-key-32chars}
+      JWT_ALGORITHM: HS256
+      JWT_EXPIRE_MINUTES: ${JWT_EXPIRE_MINUTES:-1440}
+      OLLAMA_URL: ${OLLAMA_URL:-http://infra-ollama:11434}
+      ENVIRONMENT: ${ENVIRONMENT:-development}
+      ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:-http://localhost:3000,http://localhost:5173}
+      MINIO_ENDPOINT: ${MINIO_ENDPOINT:-infra-minio:9000}
+      MINIO_ACCESS_KEY: ${MINIO_ACCESS_KEY:-minioadmin}
+      MINIO_SECRET_KEY: ${MINIO_SECRET_KEY:-minioadmin}
+      MINIO_BUCKET: ${MINIO_BUCKET:-execplane-attachments}
+      MINIO_SECURE: ${MINIO_SECURE:-false}
+      ENHANCEMENT_WORKERS: ${ENHANCEMENT_WORKERS:-10}
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend:/app
+    command: >
+      sh -c "
+        alembic upgrade head &&
+        uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+      "
+    networks:
+      - infra-net
+
+  app-frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        VITE_API_URL: ""
+    container_name: execplane-frontend
+    restart: unless-stopped
+    ports:
+      - "3000:80"
+    depends_on:
+      - app-backend
+    networks:
+      - infra-net
+
+networks:
+  infra-net:
+    external: true
+    name: ai-infra_infra-net

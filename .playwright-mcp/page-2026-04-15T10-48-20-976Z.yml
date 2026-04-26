@@ -1,0 +1,149 @@
+- generic [ref=e9]:
+  - complementary [ref=e11]:
+    - generic [ref=e13]:
+      - img [ref=e15]
+      - generic [ref=e17]:
+        - text: ExecPlane
+        - paragraph [ref=e18]: AI Delivery Tracker
+    - navigation [ref=e19]:
+      - link "Dashboard" [ref=e20] [cursor=pointer]:
+        - /url: /dashboard
+        - img [ref=e21]
+        - generic [ref=e26]: Dashboard
+      - link "Projects" [ref=e27] [cursor=pointer]:
+        - /url: /projects
+        - img [ref=e28]
+        - generic [ref=e30]: Projects
+      - button "Boards" [ref=e32] [cursor=pointer]:
+        - img [ref=e33]
+        - generic [ref=e35]: Boards
+        - img [ref=e36]
+      - link "Stories" [ref=e38] [cursor=pointer]:
+        - /url: /stories
+        - img [ref=e39]
+        - generic [ref=e42]: Stories
+      - link "Bugs" [ref=e43] [cursor=pointer]:
+        - /url: /bugs
+        - img [ref=e44]
+        - generic [ref=e53]: Bugs
+      - link "Review Console" [ref=e54] [cursor=pointer]:
+        - /url: /review
+        - img [ref=e55]
+        - generic [ref=e59]: Review Console
+      - link "Agent Console" [ref=e60] [cursor=pointer]:
+        - /url: /agent
+        - img [ref=e61]
+        - generic [ref=e64]: Agent Console
+      - link "Bulk Upload" [ref=e65] [cursor=pointer]:
+        - /url: /bulk-upload
+        - img [ref=e66]
+        - generic [ref=e69]: Bulk Upload
+      - link "AI Intake" [ref=e70] [cursor=pointer]:
+        - /url: /intake
+        - img [ref=e71]
+        - generic [ref=e81]: AI Intake
+      - button "Admin" [ref=e83] [cursor=pointer]:
+        - img [ref=e84]
+        - generic [ref=e89]: Admin
+        - img [ref=e90]
+    - generic [ref=e93]:
+      - generic [ref=e94]: S
+      - generic [ref=e95]:
+        - paragraph [ref=e96]: System Admin
+        - paragraph [ref=e97]: admin
+  - generic [ref=e98]:
+    - banner [ref=e99]:
+      - generic [ref=e100]:
+        - button [ref=e101] [cursor=pointer]:
+          - img [ref=e102]
+        - button "S System Admin admin" [ref=e106] [cursor=pointer]:
+          - generic [ref=e107]: S
+          - generic [ref=e108]:
+            - paragraph [ref=e109]: System Admin
+            - paragraph [ref=e110]: admin
+          - img [ref=e111]
+    - main [ref=e113]:
+      - generic [ref=e230]:
+        - generic [ref=e231]:
+          - generic [ref=e232]:
+            - generic [ref=e233]:
+              - generic [ref=e234]: BRAND_COPILOT
+              - generic [ref=e235]: active
+            - heading "BRAND COPILOT" [level=1] [ref=e236]
+          - button "Edit" [ref=e238] [cursor=pointer]:
+            - img [ref=e239]
+            - text: Edit
+        - navigation "Tabs" [ref=e243]:
+          - button "Overview" [ref=e244] [cursor=pointer]
+          - button "Members" [ref=e245] [cursor=pointer]:
+            - img [ref=e246]
+            - text: Members
+          - button "Integration" [ref=e251] [cursor=pointer]:
+            - img [ref=e252]
+            - text: Integration
+        - generic [ref=e295]:
+          - generic [ref=e296]:
+            - heading "API Info" [level=2] [ref=e297]
+            - generic [ref=e298]:
+              - generic [ref=e299]:
+                - paragraph [ref=e300]: API Base URL
+                - paragraph [ref=e301]: http://localhost:3000
+              - button "Copy" [ref=e302] [cursor=pointer]:
+                - img [ref=e303]
+            - generic [ref=e306]:
+              - generic [ref=e307]:
+                - paragraph [ref=e308]: Interactive Docs
+                - paragraph [ref=e309]: http://localhost:3000/api/docs
+              - link "Open Swagger docs" [ref=e310] [cursor=pointer]:
+                - /url: http://localhost:3000/api/docs
+                - img [ref=e311]
+          - generic [ref=e315]:
+            - heading "Project ID" [level=2] [ref=e316]
+            - generic [ref=e317]:
+              - generic [ref=e318]:
+                - paragraph [ref=e319]: Project UUID
+                - paragraph [ref=e320]: 95f3d9c9-792b-423b-a19d-32517b5d47fc
+              - button "Copy" [ref=e321] [cursor=pointer]:
+                - img [ref=e322]
+          - generic [ref=e325]:
+            - generic [ref=e326]:
+              - generic [ref=e327]:
+                - heading "Claude Agents" [level=2] [ref=e328]
+                - paragraph [ref=e329]:
+                  - text: Project members with the
+                  - code [ref=e330]: claude_agent
+                  - text: role
+              - button "Create Agent" [ref=e331] [cursor=pointer]:
+                - img [ref=e332]
+                - text: Create Agent
+            - generic [ref=e334]:
+              - img [ref=e336]
+              - generic [ref=e339]:
+                - paragraph [ref=e340]: Claude Code Agent
+                - paragraph [ref=e341]: claude@execplane.local
+          - generic [ref=e343]:
+            - generic [ref=e344]:
+              - heading "Agent Setup Guide" [level=2] [ref=e345]
+              - paragraph [ref=e346]: Download a Markdown file with the full agent integration guide for this project
+            - button "Download Instructions" [ref=e347] [cursor=pointer]:
+              - img [ref=e348]
+              - text: Download Instructions
+          - generic [ref=e377]:
+            - generic [ref=e378]:
+              - heading "Create Claude Agent" [level=3] [ref=e379]
+              - button [ref=e380] [cursor=pointer]:
+                - img [ref=e381]
+            - generic [ref=e385]:
+              - generic [ref=e386]:
+                - generic [ref=e387]: Full Name
+                - textbox "e.g. Claude Dev Agent" [ref=e388]: Brand Copilot Agent
+              - generic [ref=e389]:
+                - generic [ref=e390]: Email
+                - textbox "agent@example.com" [ref=e391]: agent-brand@execplane.local
+              - generic [ref=e392]:
+                - generic [ref=e393]: Password
+                - textbox "Min 8 characters" [ref=e394]: Agent1234!
+                - paragraph [ref=e395]: At least 8 characters. Save this — it won't be shown again.
+              - generic [ref=e396]:
+                - button "Create Agent" [ref=e397] [cursor=pointer]
+                - button "Cancel" [ref=e398] [cursor=pointer]

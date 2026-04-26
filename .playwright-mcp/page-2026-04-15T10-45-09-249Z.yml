@@ -1,0 +1,85 @@
+- generic [ref=e9]:
+  - complementary [ref=e11]:
+    - generic [ref=e13]:
+      - img [ref=e15]
+      - generic [ref=e17]:
+        - text: ExecPlane
+        - paragraph [ref=e18]: AI Delivery Tracker
+    - navigation [ref=e19]:
+      - link "Dashboard" [ref=e20] [cursor=pointer]:
+        - /url: /dashboard
+        - img [ref=e21]
+        - generic [ref=e26]: Dashboard
+      - link "Projects" [active] [ref=e27] [cursor=pointer]:
+        - /url: /projects
+        - img [ref=e28]
+        - generic [ref=e30]: Projects
+      - button "Boards" [ref=e32] [cursor=pointer]:
+        - img [ref=e33]
+        - generic [ref=e35]: Boards
+        - img [ref=e36]
+      - link "Stories" [ref=e38] [cursor=pointer]:
+        - /url: /stories
+        - img [ref=e39]
+        - generic [ref=e42]: Stories
+      - link "Bugs" [ref=e43] [cursor=pointer]:
+        - /url: /bugs
+        - img [ref=e44]
+        - generic [ref=e53]: Bugs
+      - link "Review Console" [ref=e54] [cursor=pointer]:
+        - /url: /review
+        - img [ref=e55]
+        - generic [ref=e59]: Review Console
+      - link "Agent Console" [ref=e60] [cursor=pointer]:
+        - /url: /agent
+        - img [ref=e61]
+        - generic [ref=e64]: Agent Console
+      - link "Bulk Upload" [ref=e65] [cursor=pointer]:
+        - /url: /bulk-upload
+        - img [ref=e66]
+        - generic [ref=e69]: Bulk Upload
+      - link "AI Intake" [ref=e70] [cursor=pointer]:
+        - /url: /intake
+        - img [ref=e71]
+        - generic [ref=e81]: AI Intake
+      - button "Admin" [ref=e83] [cursor=pointer]:
+        - img [ref=e84]
+        - generic [ref=e89]: Admin
+        - img [ref=e90]
+    - generic [ref=e93]:
+      - generic [ref=e94]: S
+      - generic [ref=e95]:
+        - paragraph [ref=e96]: System Admin
+        - paragraph [ref=e97]: admin
+  - generic [ref=e98]:
+    - banner [ref=e99]:
+      - generic [ref=e100]:
+        - button [ref=e101] [cursor=pointer]:
+          - img [ref=e102]
+        - button "S System Admin admin" [ref=e106] [cursor=pointer]:
+          - generic [ref=e107]: S
+          - generic [ref=e108]:
+            - paragraph [ref=e109]: System Admin
+            - paragraph [ref=e110]: admin
+          - img [ref=e111]
+    - main [ref=e113]:
+      - generic [ref=e206]:
+        - generic [ref=e207]:
+          - generic [ref=e208]:
+            - heading "Projects" [level=1] [ref=e209]
+            - paragraph [ref=e210]: 1 total projects
+          - button "New Project" [ref=e211] [cursor=pointer]:
+            - img [ref=e212]
+            - text: New Project
+        - generic [ref=e214]:
+          - img [ref=e215]
+          - textbox "Search projects..." [ref=e218]
+        - link "BRAND_COPILOT active BRAND COPILOT Created Apr 13, 2026" [ref=e220] [cursor=pointer]:
+          - /url: /projects/95f3d9c9-792b-423b-a19d-32517b5d47fc
+          - generic [ref=e221]:
+            - generic [ref=e222]:
+              - img [ref=e224]
+              - generic [ref=e226]: BRAND_COPILOT
+            - generic [ref=e227]: active
+          - heading "BRAND COPILOT" [level=3] [ref=e228]
+          - paragraph [ref=e229]: Created Apr 13, 2026

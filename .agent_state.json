@@ -1,0 +1,154 @@
+{
+  "epics": {
+    "Core Platform Infrastructure": "f3dc2d10-778a-4619-bc41-c7f78f4288a2",
+    "AI Intake & Agent Console": "d2aace58-e601-403b-9ea7-4b2dbd15855a",
+    "Project Management": "19e67a23-bafc-408e-a72d-779a4b269ad6",
+    "Analytics & Observability": "c90a2c9a-4b46-4a98-a04b-e1abf3f33c78",
+    "Agent Integration Layer": "f1b7318d-f9b0-481c-8d53-27fd8aaea0f5"
+  },
+  "stories": {
+    "Initial database schema and Alembic migrations": {
+      "id": "e1372351-7dbf-4e9e-88ac-73d4d1e29325",
+      "done": true
+    },
+    "Seed roles and default admin/agent users": {
+      "id": "a5fc9519-d7ab-452c-9650-5754d341de6f",
+      "done": true
+    },
+    "JWT authentication and user management": {
+      "id": "0243c5ec-2a58-4675-88b7-a150d4bc1b33",
+      "done": true
+    },
+    "Docker Compose deploy pipeline with Ollama health check": {
+      "id": "547d8355-4f2e-472b-a841-d308d84c4a48",
+      "done": true
+    },
+    "Validate Docker images after dashboard/audit deploy": {
+      "id": "d70cc9b9-795c-4a3d-9b6f-4c4cd76e96d3",
+      "done": false
+    },
+    "AI requirements intake wizard (analyse + create)": {
+      "id": "2a2864c6-c638-4b06-bd45-e30262b2042f",
+      "done": true
+    },
+    "Agent status console with live heartbeat": {
+      "id": "31f8c90b-f57e-4f50-990c-d7a7c83236dc",
+      "done": true
+    },
+    "Filter AI intake assignees by project members": {
+      "id": "1eaa4cc8-d910-4fb0-916e-c0edac67515e",
+      "done": true
+    },
+    "Epic CRUD with assignee and activity logging": {
+      "id": "8d8135ae-19ac-405b-ab6b-45480234e865",
+      "done": true
+    },
+    "Story form: link story to epic": {
+      "id": "e6817329-3201-461a-a617-037575192082",
+      "done": true
+    },
+    "Project Members tab with role management": {
+      "id": "92cc33ee-9eef-48b3-84f3-f98f45e9ee0f",
+      "done": true
+    },
+    "Story/Task/Bug status machines with valid transitions": {
+      "id": "249685a2-b70d-4874-a351-091f870d017f",
+      "done": true
+    },
+    "Bulk story upload from CSV/structured input": {
+      "id": "d16db2cb-dc20-4072-be53-874aba289bf8",
+      "done": false
+    },
+    "Project-scoped dashboard with analytics stats": {
+      "id": "759487c4-032a-4d53-91bc-fdc6ba921279",
+      "done": true
+    },
+    "Audit Log page with filters": {
+      "id": "bef771a8-2afc-4ce1-b861-ed9c9a9b426a",
+      "done": true
+    },
+    "Epic detail Activity tab": {
+      "id": "fb7c185f-5484-4bcd-81d6-059c6bc84750",
+      "done": true
+    },
+    "Story/Task/Bug detail activity history": {
+      "id": "01c37bd7-8e02-47fd-9550-193bc11c603b",
+      "done": true
+    },
+    "Python client SDK with full API coverage": {
+      "id": "daed25a8-174e-40f5-98f6-45cbe2201f6d",
+      "done": true
+    },
+    "Client download endpoint and version check": {
+      "id": "dd73a3ee-05c8-45ad-a1fb-2254a986d589",
+      "done": true
+    },
+    "Worklog system (started_at, ended_at, description)": {
+      "id": "3035d42a-90bd-4650-bcd4-821b6f63273e",
+      "done": true
+    },
+    "Work claiming enforcement \u2014 agents must claim before working": {
+      "id": "523790e5-63da-4c37-9958-4f32cff86b60",
+      "done": true
+    },
+    "Integration tab Python client section in project settings": {
+      "id": "6eb5b0ff-88cb-4ab0-b196-4e9e49f709e1",
+      "done": true
+    },
+    "Worklog viewer in UI per work item": {
+      "id": "ae9d024e-aa71-45b9-b08e-97859460aa08",
+      "done": true
+    },
+    "Self-seeding agent script for ExecPlane project": {
+      "id": "de1a777c-6f43-4003-a288-03bf96d616c7",
+      "done": false
+    },
+    "Add Worklogs tab to Story and Bug detail pages": {
+      "id": "54677dcf-c4f7-438d-824c-babefdf944c3",
+      "done": true
+    },
+    "Review Console: show partial success / failure count on bulk status": {
+      "id": "c87f49c3-21ec-4ccf-a22c-693e642bf341",
+      "done": true
+    }
+  },
+  "bugs": {
+    "[FIXED] Epic names blank in ProjectDetailPage": {
+      "id": "e1ba2be8-a0e5-4d87-9476-62a9cb5684b4",
+      "done": true
+    },
+    "[FIXED] Story form epic dropdown showing blank options": {
+      "id": "0f3af288-2b24-4bf2-bee4-0d5b8405dbc7",
+      "done": true
+    },
+    "[FIXED] Dashboard recent activity feed empty": {
+      "id": "4559c66f-e222-4302-967e-e53b93f7892c",
+      "done": true
+    },
+    "[FIXED] deploy.sh health check returning 404": {
+      "id": "bf9b0144-1b3e-4cbd-a867-b025dea05312",
+      "done": true
+    },
+    "[FIXED] Ollama model pull blocking deploy script": {
+      "id": "ec9a4ac2-b600-4763-9dd2-aff28eace951",
+      "done": true
+    },
+    "Worklogs not visible in story/task/bug detail UI": {
+      "id": "9d6d8747-dfb2-45b2-b2fd-844ccef213b0",
+      "done": true
+    },
+    "Activity history missing from story/task/bug detail pages": {
+      "id": "4a3662c7-886a-4bc5-8b14-6b444e685e63",
+      "done": true
+    },
+    "Story detail page: ready_for_execution missing 'in_progress' transition": {
+      "id": "261d107a-1bd2-4463-8f21-c23519386849",
+      "done": true
+    },
+    "Review Console bulk status silently swallows transition errors": {
+      "id": "83023a9a-5018-4353-b12d-1777a6289328",
+      "done": true
+    }
+  },
+  "seeded_at": "2026-04-15T17:50:08.431413+00:00"
+}

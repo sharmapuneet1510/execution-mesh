@@ -24,7 +24,7 @@ def get_next_work_item(
     if project_id not in accessible:
         raise HTTPException(status_code=403, detail="Agent is not a member of this project")
 
-    result = service.get_next_work_item(db, project_id)
+    result = service.get_next_work_item(db, project_id, agent_user_id=current_user.id)
     if not result:
         return schemas.WorkItemNextResponse()
 
@@ -32,10 +32,13 @@ def get_next_work_item(
     item = result["item"]
 
     title = (
-        getattr(item, "business_title", None)
+        getattr(item, "name", None)
+        or getattr(item, "business_title", None)
         or getattr(item, "title", None)
         or "Untitled"
     )
+
+    child_progress = result.get("child_progress")
 
     return schemas.WorkItemNextResponse(
         type=item_type,
@@ -44,6 +47,9 @@ def get_next_work_item(
         priority=getattr(item, "priority", None),
         status=item.status,
         project_id=getattr(item, "project_id", None),
+        executable=result.get("executable", True),
+        message=result.get("message"),
+        child_progress=schemas.ChildProgress(**child_progress) if child_progress else None,
     )
 
 
@@ -62,6 +68,7 @@ def get_current_claim(
 )
 def claim_work_item(
     work_item_id: uuid.UUID,
+    data: schemas.ClaimRequest,
     work_item_type: str = Query(...),
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user),
@@ -73,7 +80,7 @@ def claim_work_item(
     accessible = get_accessible_project_ids(db, current_user)
     if item_project_id not in accessible:
         raise HTTPException(status_code=403, detail="Agent is not a member of this project")
-    return service.claim_work_item(db, work_item_id, work_item_type, current_user.id)
+    return service.claim_work_item(db, work_item_id, work_item_type, current_user.id, role=data.role)
 
 
 @router.post("/work-items/{work_item_id}/release", response_model=schemas.ClaimOut)

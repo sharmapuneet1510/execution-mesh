@@ -1,7 +1,12 @@
 from sqlalchemy.orm import Session
 from sqlalchemy import and_, select
 from fastapi import HTTPException
-from app.core.enums import StoryStatus, TaskStatus, BugStatus, WorkItemType, AuthorType
+from app.core.enums import ItemStatus, WorkItemType, AuthorType
+from app.core.item_status_machine import resolve_claim_status
+# Aliases kept for any remaining references
+StoryStatus = ItemStatus
+TaskStatus = ItemStatus
+BugStatus = ItemStatus
 from app.stories.model import Story
 from app.tasks.model import Task
 from app.bugs.model import Bug
@@ -15,11 +20,42 @@ import uuid
 PRIORITY_ORDER = {"critical": 0, "high": 1, "medium": 2, "low": 3, "": 4}
 
 
-def get_next_work_item(db: Session, project_id: uuid.UUID):
-    """Return the highest-priority unclaimed item ready for execution in the given project."""
+def get_epic_child_progress(db: Session, epic_id: uuid.UUID) -> dict:
+    """Compute progress of stories under an epic."""
+    from app.stories.model import Story
+    stories = db.query(Story).filter(Story.epic_id == epic_id).all()
+    progress = {"total": len(stories), "done": 0, "in_progress": 0, "ready_for_execution": 0, "other": 0}
+    for s in stories:
+        if s.status in ("done", "cancelled"):
+            progress["done"] += 1
+        elif s.status == "in_progress":
+            progress["in_progress"] += 1
+        elif s.status == "ready_for_execution":
+            progress["ready_for_execution"] += 1
+        else:
+            progress["other"] += 1
+    return progress
+
+
+def get_next_work_item(db: Session, project_id: uuid.UUID, agent_user_id: uuid.UUID = None):
+    """
+    Return the highest-priority unclaimed item ready for execution in the given project.
+    Stories and tasks are ordered by their epic's sequence first (epic 1 before epic 2),
+    then by item priority, then by created_at.
+    """
+    from app.epics.model import Epic
+    claimable = ItemStatus.READY_FOR_EXECUTION.value
+
+    # Build epic sequence map: epic_id → sequence (lower = higher priority)
+    epics = db.query(Epic).filter(Epic.project_id == project_id).all()
+    epic_seq: dict[uuid.UUID, int] = {
+        e.id: (e.sequence if e.sequence is not None else 9999)
+        for e in epics
+    }
+
     candidates = []
 
-    # Stories
+    # Stories — join epic sequence
     active_claim_subq_story = select(Claim.work_item_id).where(
         and_(Claim.work_item_type == WorkItemType.STORY.value, Claim.is_active == True)
     )
@@ -27,14 +63,14 @@ def get_next_work_item(db: Session, project_id: uuid.UUID):
         db.query(Story)
         .filter(
             Story.project_id == project_id,
-            Story.status == StoryStatus.READY_FOR_EXECUTION.value,
+            Story.status == claimable,
             Story.id.notin_(active_claim_subq_story),
         )
         .all()
     )
     candidates.extend(("story", s) for s in stories)
 
-    # Tasks
+    # Tasks — join epic sequence via story
     active_claim_subq_task = select(Claim.work_item_id).where(
         and_(Claim.work_item_type == WorkItemType.TASK.value, Claim.is_active == True)
     )
@@ -42,7 +78,7 @@ def get_next_work_item(db: Session, project_id: uuid.UUID):
         db.query(Task)
         .filter(
             Task.project_id == project_id,
-            Task.status == TaskStatus.READY_FOR_EXECUTION.value,
+            Task.status == claimable,
             Task.id.notin_(active_claim_subq_task),
         )
         .all()
@@ -57,7 +93,7 @@ def get_next_work_item(db: Session, project_id: uuid.UUID):
         db.query(Bug)
         .filter(
             Bug.project_id == project_id,
-            Bug.status == BugStatus.READY_FOR_EXECUTION.value,
+            Bug.status == claimable,
             Bug.id.notin_(active_claim_subq_bug),
         )
         .all()
@@ -65,13 +101,43 @@ def get_next_work_item(db: Session, project_id: uuid.UUID):
     candidates.extend(("bug", b) for b in bugs)
 
     if not candidates:
+        if agent_user_id:
+            assigned_epic = (
+                db.query(Epic)
+                .filter(Epic.project_id == project_id, Epic.assignee_id == agent_user_id)
+                .order_by(Epic.sequence.asc().nulls_last(), Epic.created_at)
+                .first()
+            )
+            if assigned_epic:
+                progress = get_epic_child_progress(db, assigned_epic.id)
+                return {
+                    "type": "epic",
+                    "item": assigned_epic,
+                    "executable": False,
+                    "message": (
+                        "This epic is assigned to you but is not directly executable. "
+                        "Set its stories or tasks to 'ready_for_execution' to begin work."
+                    ),
+                    "child_progress": progress,
+                }
         return None
 
+    def _epic_seq_for(item_type: str, obj) -> int:
+        """Resolve the epic sequence for a story or task."""
+        if item_type == "story":
+            return epic_seq.get(obj.epic_id, 9999) if obj.epic_id else 9999
+        if item_type == "task":
+            # Look up story's epic
+            story = db.query(Story).filter(Story.id == obj.story_id).first() if obj.story_id else None
+            return epic_seq.get(story.epic_id, 9999) if (story and story.epic_id) else 9999
+        return 9999  # bugs have no epic
+
     def sort_key(item):
-        _, obj = item
+        item_type, obj = item
         priority = getattr(obj, "priority", "") or ""
         return (
-            PRIORITY_ORDER.get(priority, 4),
+            _epic_seq_for(item_type, obj),          # epic sequence first
+            PRIORITY_ORDER.get(priority, 4),         # then item priority
             getattr(obj, "created_at", datetime.min),
         )
 
@@ -107,6 +173,7 @@ def claim_work_item(
     work_item_id: uuid.UUID,
     work_item_type: str,
     agent_user_id: uuid.UUID,
+    role: str | None = None,
 ):
     # Check if already claimed
     existing = (
@@ -129,6 +196,24 @@ def claim_work_item(
             detail=f"Agent already has active claim {current.id}. Release it first.",
         )
 
+    # Resolve the target claimed status based on role + current item status
+    model_map = {
+        WorkItemType.STORY.value: Story,
+        WorkItemType.TASK.value: Task,
+        WorkItemType.BUG.value: Bug,
+    }
+    model = model_map.get(work_item_type)
+    item = db.query(model).filter(model.id == work_item_id).first() if model else None
+    if not item:
+        raise HTTPException(status_code=404, detail="Work item not found")
+
+    target_status = resolve_claim_status(item.status, role)
+
+    # Transition item status to dev_claimed or qa_claimed
+    old_status = item.status
+    item.status = target_status.value
+    db.add(item)
+
     claim = Claim(
         work_item_id=work_item_id,
         work_item_type=work_item_type,
@@ -147,7 +232,9 @@ def claim_work_item(
         actor_id=agent_user_id,
         actor_type=AuthorType.CLAUDE_AGENT,
         action="claimed",
-        metadata={"claim_id": str(claim.id)},
+        from_value=old_status,
+        to_value=target_status.value,
+        metadata={"claim_id": str(claim.id), "role": role or "auto"},
     )
     db.commit()
     return claim

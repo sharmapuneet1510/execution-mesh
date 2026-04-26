@@ -1,0 +1,62 @@
+- generic [ref=e3]:
+  - complementary [ref=e5]:
+    - generic [ref=e7]:
+      - img [ref=e9]
+      - generic [ref=e11]:
+        - text: ExecPlane
+        - paragraph [ref=e12]: AI Delivery Tracker
+    - navigation [ref=e13]:
+      - link "Dashboard" [ref=e14] [cursor=pointer]:
+        - /url: /dashboard
+        - img [ref=e15]
+        - generic [ref=e20]: Dashboard
+      - link "Projects" [ref=e21] [cursor=pointer]:
+        - /url: /projects
+        - img [ref=e22]
+        - generic [ref=e24]: Projects
+      - button "Boards" [ref=e26] [cursor=pointer]:
+        - img [ref=e27]
+        - generic [ref=e29]: Boards
+        - img [ref=e30]
+      - link "Stories" [ref=e32] [cursor=pointer]:
+        - /url: /stories
+        - img [ref=e33]
+        - generic [ref=e36]: Stories
+      - link "Bugs" [ref=e37] [cursor=pointer]:
+        - /url: /bugs
+        - img [ref=e38]
+        - generic [ref=e47]: Bugs
+      - link "Review Console" [ref=e48] [cursor=pointer]:
+        - /url: /review
+        - img [ref=e49]
+        - generic [ref=e53]: Review Console
+      - link "Agent Console" [ref=e54] [cursor=pointer]:
+        - /url: /agent
+        - img [ref=e55]
+        - generic [ref=e58]: Agent Console
+      - link "Bulk Upload" [ref=e59] [cursor=pointer]:
+        - /url: /bulk-upload
+        - img [ref=e60]
+        - generic [ref=e63]: Bulk Upload
+      - link "AI Intake" [ref=e64] [cursor=pointer]:
+        - /url: /intake
+        - img [ref=e65]
+        - generic [ref=e75]: AI Intake
+    - generic [ref=e77]:
+      - generic [ref=e78]: S
+      - generic [ref=e79]:
+        - paragraph [ref=e80]: System Admin
+        - paragraph [ref=e81]: No role
+  - generic [ref=e82]:
+    - banner [ref=e83]:
+      - generic [ref=e84]:
+        - button [ref=e85] [cursor=pointer]:
+          - img [ref=e86]
+        - button "S System Admin" [ref=e90] [cursor=pointer]:
+          - generic [ref=e91]: S
+          - generic [ref=e92]:
+            - paragraph [ref=e93]: System Admin
+            - paragraph
+          - img [ref=e94]
+    - main [ref=e96]:
+      - img [ref=e98]
